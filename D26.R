@@ -47,8 +47,10 @@ data("hprice2")
 reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
 ci <- confint(reg, level = 1-0.05)  # 95% CI for every coefficient
 ci
-## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:
-## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:
+## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   
+#Fail to reject because -1 is in the CI
+## Is 0 inside? Reject H0: beta = 0 at 5%?                    
+#Reject
 
 
 
