@@ -15,27 +15,43 @@ data("gpa1")
 reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
 s <- summary(reg)$coefficients
 s
-p_skipped <- ______   # p-value for skipped   (hint: s[row, column])
-p_ACT <- ______       # p-value for ACT
-## skipped: reject at 5%? at 1%?             ANSWER:
-## ACT: reject at 5%? at 1%?                 ANSWER:
+p_skipped <- s[4,4] 
+p_ACT <- s[3,4]   
+
+## skipped: reject at 5%? at 1%?             
+0.05>p_skipped #true so reject
+0.01>p_skipped #true so reject
+
+## ACT: reject at 5%? at 1%?                
+0.05>p_ACT #false so fail to reject
+0.01>p_ACT #false so fail to reject
 
 ## ---- H0: beta = 1: build p by hand (Example 4.4) ----
 data("campus")
 reg <- lm(log(crime) ~ log(enroll), data = campus)
 s <- summary(reg)$coefficients
-t_enroll <- ______    # t for H0: beta = 1
-p_enroll <- ______    # two-sided p-value   (hint: 2 * (1 - pt(...)))
-## Reject at 5%? at 1%?                      ANSWER:
+s
+t_enroll <- ((s[2,1])-1)/s[2,2]    # t for H0: beta = 1
+p_enroll <- 2*(1-pt(abs(t_enroll),df=nrow(campus)-1-1)) # two-sided p-value 
+        #or 2*(1-pt(abs(t_enroll),df=reg$df.residual))
+## Reject at 5%? at 1%?                      
+0.05>p_enroll #true so reject
+0.01>p_enroll #false so fail to reject
+
+
+
 
 ## ================= Part 2: confidence intervals =============
 ## ---- Example 4.5 again: hprice2 ----
 data("hprice2")
 reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
-ci <- ______          # 95% CI for every coefficient   (hint: confint(reg, level = ...))
+ci <- confint(reg, level = 1-0.05)  # 95% CI for every coefficient
 ci
 ## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:
 ## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:
+
+
+
 
 ## ================= PROBLEMS (your turn) =========================
 ## (a) p = 0.03 for H0: beta = 0. Reject at 0.05? at 0.01?     ANSWER:
