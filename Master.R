@@ -435,3 +435,66 @@ c_two <- qt(1-0.05/2,df=nrow(campus)-1-1)
 ## Reject H0 at 5%?                           
 t_enroll>c_right #true so reject
 abs(t_enroll)>c_two #true so reject
+
+#t test by hand aka anything other than bj=0
+data("wage1")
+reg <- lm(log(wage) ~ educ + exper + tenure, data = wage1)
+s <- summary(reg)$coefficients
+s
+b_exper <- s[3,1]      # estimate for exper   (hint: s[row, column]; which row is exper?)
+se_exper <- s[3,2]     # its standard error   (hint: same row, the "Std. Error" column)
+t_hand <- b_exper/se_exper       # t value by hand      (hint: estimate / se)
+t_table <- ______      # t value from s       (hint: the "t value" column)
+
+#find upper bound  of 95% confidence interval for bj
+bj <- -1.87
+se_bj <- 1.63
+c <- qt(0.975, df = 30)
+c <- qt(1-0.05/2, df=30)
+upper_bound <- bj+c*se_bj
+## confidence intervals =============
+## ---- Example 4.5 again: hprice2 ----
+data("hprice2")
+reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
+ci <- confint(reg, level = 1-0.05)  # 95% CI for every coefficient
+ci
+
+## ================= Part 1: p-values =========================
+## ---- H0: beta = 0
+data("gpa1")
+reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
+s <- summary(reg)$coefficients
+s
+p_skipped <- s[4,4] 
+p_ACT <- s[3,4]   
+0.05>p_skipped #true so reject
+0.01>p_skipped #true so reject
+0.05>p_ACT #false so fail to reject
+0.01>p_ACT #false so fail to reject
+
+## ---- H0: beta = 1: build p by hand (Example 4.4) ----
+data("campus")
+reg <- lm(log(crime) ~ log(enroll), data = campus)
+s <- summary(reg)$coefficients
+s
+t_enroll <- ((s[2,1])-1)/s[2,2]    # bj-1/se
+s <- summary(reg)$coefficients
+s
+p_enroll <- 2*(1-pt(abs(t_enroll),df=nrow(campus)-1-1)) # two-sided p-value 
+#or 2*(1-pt(abs(t_enroll),df=reg$df.residual))
+## Reject at 5%? at 1%?                      
+0.05>p_enroll #true so reject
+0.01>p_enroll #false so fail to reject
+
+reg <- lm(log(salary) ~ log(sales) + log(mktval) + ceoten, data = ceosal2)
+s <- summary(reg)$coefficients
+s
+#find 
+p_mktval <- s[3,4]
+0.05>p_mktval
+0.01>p_mktval
+confint(reg, level=0.99)
+
+t_sales <- ((s[2,1])-0.2)/s[2,2] #bhat-(given value)/sebj
+p_sales <- 2*(1-pt(abs(t_sales),df= reg$df.residual))
+confint(reg, level=0.95)
